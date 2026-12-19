@@ -1,10 +1,10 @@
-# Vendas-Will
+# vendas
 
 Catálogo web responsivo para divulgação de itens do Facebook Marketplace, hospedado gratuitamente via GitHub Pages.
 
 ## Acesso ao catálogo
 
-- **Repositório:** `[https://github.com/WILLOSU/Vendas-Will](https://github.com/WILLOSU/Vendas-Will)`
+- **Repositório:** https://github.com/WILLOSU/vendas
 - **Publicação (GitHub Pages):** confirme o URL exato em **Settings → Pages**
 
 ## Estrutura do projeto
