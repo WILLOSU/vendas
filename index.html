@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Produtos Marketing Place Facebook : Vendedor William</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#059669;--emerald-dark:#047857;--emerald-soft:#ECFDF5;
+    --danger:#FF3D3D;--bg:#EEF2F0;--card:#FFFFFF;--text:#0F172A;
+    --muted:#64748B;--border:#CBD5E1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Mulish',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#064E3B 0%,#059669 100%);color:#fff;padding:14px 16px;box-shadow:0 4px 16px rgba(5,150,105,.18)}
+  .wrap{max-width:1120px;margin:0 auto}
+  .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{margin:0;font-size:clamp(1rem,3.4vw,1.35rem);font-weight:800;letter-spacing:-.01em}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .sub{margin:4px 0 10px;font-size:12px;color:#D1FAE5}
+  .filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .chip span{background:rgba(0,0,0,.2);padding:1px 6px;border-radius:999px;font-size:11px}
+  .chip.ativo{background:#fff;border-color:#fff;color:#065F46}
+  .chip.ativo span{background:var(--emerald-soft);color:var(--emerald-dark)}
+  main{max-width:1120px;margin:0 auto;padding:16px}
+  section{margin-bottom:26px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--emerald);padding-bottom:6px;margin-bottom:12px}
+  .sec-head h2{margin:0;font-size:16px;font-weight:800;color:#064E3B}
+  .sec-head span{font-size:12px;color:var(--muted);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{display:flex;gap:12px;border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:var(--card);align-items:center;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+  .thumb-btn{padding:0;border:1px solid var(--border);border-radius:8px;background:#F8FAFC;width:88px;height:88px;flex-shrink:0;overflow:hidden;cursor:zoom-in}
+  .thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+  .body{min-width:0;flex:1}
+  .titulo{margin:0 0 6px;font-size:14px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .preco-row{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .preco{font-size:18px;font-weight:800;color:var(--emerald-dark)}
+  .de{font-size:12px;color:var(--muted);text-decoration:line-through}
+  .acoes{display:flex;gap:6px;flex-wrap:wrap}
+  .btn-mp,.btn-copiar{font-size:12px;font-weight:700;text-decoration:none;border-radius:6px;padding:7px 10px;line-height:1;cursor:pointer}
+  .btn-mp{background:var(--emerald);color:#fff;border:1px solid var(--emerald)}
+  .btn-mp:hover{background:var(--emerald-dark)}
+  .btn-copiar{background:var(--emerald-soft);color:var(--emerald-dark);border:1px solid #A7F3D0}
+  footer{background:#064E3B;color:#ECFDF5;margin-top:32px;padding:24px 16px;border-top:4px solid var(--emerald)}
+  .foot-box{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  @media(min-width:700px){.foot-box{flex-direction:row;justify-content:space-between;align-items:center}}
+  .foot-msg{margin:0;font-size:15px;font-weight:700;line-height:1.4}
+  .foot-sub{margin:4px 0 0;font-size:12px;color:#A7F3D0}
+  .btn-foot{background:#fff;color:#065F46;text-decoration:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:8px;white-space:nowrap}
+  .btn-foot:hover{background:var(--emerald-soft)}
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.86);z-index:99;align-items:center;justify-content:center;padding:16px}
+  .modal.aberto{display:flex}
+  .modal-box{width:100%;max-width:436px;background:#fff;border-top:4px solid var(--emerald);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .modal-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .modal-top strong{font-size:14px}
+  .fechar{border:1px solid var(--border);background:#fff;color:var(--danger);border-radius:6px;width:32px;height:32px;font-size:18px;cursor:pointer}
+  .modal-box img{width:100%;max-height:62vh;object-fit:contain;border-radius:6px;background:#F1F5F9}
+  .modal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .modal-preco{font-size:19px;font-weight:800;color:var(--emerald-dark)}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <h1>Produtos Marketing Place Facebook : Vendedor William</h1>
+        <span class="badge">37 itens</span>
+      </div>
+      <div class="sub">Foco por categoria • Menor valor em destaque • Contato direto pelo Marketplace</div>
+      <div class="filtros"><button class="chip ativo" data-cat="Todos" onclick="filtrar(this)">Todos <span>37</span></button><button class="chip " data-cat="Peças e Automotivo" onclick="filtrar(this)">Peças e Automotivo <span>4</span></button><button class="chip " data-cat="Bebê e Infantil" onclick="filtrar(this)">Bebê e Infantil <span>1</span></button><button class="chip " data-cat="Casa e Decoração" onclick="filtrar(this)">Casa e Decoração <span>3</span></button><button class="chip " data-cat="Livros e HQs" onclick="filtrar(this)">Livros e HQs <span>21</span></button><button class="chip " data-cat="Músicas e CDs" onclick="filtrar(this)">Músicas e CDs <span>8</span></button></div>
+    </div>
+  </header>
+  <main>
+    <section data-section="Peças e Automotivo">
+      <div class="sec-head">
+        <h2>Peças e Automotivo</h2>
+        <span>4 itens</span>
+      </div>
+      <div class="grid">
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_ca229479d036.jpg','Prateleira Porta Geladeira Brastemp BRM35 c/ Separador','R$ 35','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_ca229479d036.jpg" alt="Prateleira Porta Geladeira Brastemp BRM35 c/ Separador" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Prateleira Porta Geladeira Brastemp BRM35 c/ Separador</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 35</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Prateleira Porta Geladeira Brastemp BRM35 c/ Separador','R$ 35',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_79511a6e5040.jpg','2 Porta-Ovos Originais Brastemp – R$ 25 o par','R$ 25','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_79511a6e5040.jpg" alt="2 Porta-Ovos Originais Brastemp – R$ 25 o par" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">2 Porta-Ovos Originais Brastemp – R$ 25 o par</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 25</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('2 Porta-Ovos Originais Brastemp – R$ 25 o par','R$ 25',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_b5a252619851.jpg','2 Formas de Gelo Originais Brastemp – R$ 25 o par','R$ 25','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_b5a252619851.jpg" alt="2 Formas de Gelo Originais Brastemp – R$ 25 o par" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">2 Formas de Gelo Originais Brastemp – R$ 25 o par</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 25</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('2 Formas de Gelo Originais Brastemp – R$ 25 o par','R$ 25',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_6aa78698066a.jpg','Filtro De Ar Boulevard C1500 - 2005/2008 - Paralelo Suzuki','R$ 70','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_6aa78698066a.jpg" alt="Filtro De Ar Boulevard C1500 - 2005/2008 - Paralelo Suzuki" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Filtro De Ar Boulevard C1500 - 2005/2008 - Paralelo Suzuki</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 70</strong>
+                <span class="de">R$ 190</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Filtro De Ar Boulevard C1500 - 2005/2008 - Paralelo Suzuki','R$ 70',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+      </div>
+    </section>
+  
+    <section data-section="Bebê e Infantil">
+      <div class="sec-head">
+        <h2>Bebê e Infantil</h2>
+        <span>1 itens</span>
+      </div>
+      <div class="grid">
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_8a94c5a4b397.jpg','Baby Bag Canguru Carregador De Bebê Sling Cinza e Rosa','R$ 40','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_8a94c5a4b397.jpg" alt="Baby Bag Canguru Carregador De Bebê Sling Cinza e Rosa" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Baby Bag Canguru Carregador De Bebê Sling Cinza e Rosa</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 40</strong>
+                <span class="de">R$ 60</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Baby Bag Canguru Carregador De Bebê Sling Cinza e Rosa','R$ 40',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+      </div>
+    </section>
+  
+    <section data-section="Casa e Decoração">
+      <div class="sec-head">
+        <h2>Casa e Decoração</h2>
+        <span>3 itens</span>
+      </div>
+      <div class="grid">
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_0571ff6586ba.jpg','Vaso Cachepot em Cerâmica Branca com Relevo Floral - R$ 50','R$ 50','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_0571ff6586ba.jpg" alt="Vaso Cachepot em Cerâmica Branca com Relevo Floral - R$ 50" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Vaso Cachepot em Cerâmica Branca com Relevo Floral - R$ 50</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 50</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Vaso Cachepot em Cerâmica Branca com Relevo Floral - R$ 50','R$ 50',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_fb0cec140132.jpg','Conjunto Decorativo de Natal 3 Potes Papai Noel em Cerâmica - R$ 80','R$ 80','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_fb0cec140132.jpg" alt="Conjunto Decorativo de Natal 3 Potes Papai Noel em Cerâmica - R$ 80" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Conjunto Decorativo de Natal 3 Potes Papai Noel em Cerâmica - R$ 80</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 80</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Conjunto Decorativo de Natal 3 Potes Papai Noel em Cerâmica - R$ 80','R$ 80',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_9dc6214bfbd7.jpg','🤍 Vaso de cerâmica branco com textura em relevo e borda ondulada.','R$ 60','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_9dc6214bfbd7.jpg" alt="🤍 Vaso de cerâmica branco com textura em relevo e borda ondulada." loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">🤍 Vaso de cerâmica branco com textura em relevo e borda ondulada.</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 60</strong>
+                
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('🤍 Vaso de cerâmica branco com textura em relevo e borda ondulada.','R$ 60',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+      </div>
+    </section>
+  
+    <section data-section="Livros e HQs">
+      <div class="sec-head">
+        <h2>Livros e HQs</h2>
+        <span>21 itens</span>
+      </div>
+      <div class="grid">
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_9ae04a0f5a4a.jpg','A arte da guerra - edição de luxo - Tzu, Sun - Geração Editorial - Capa Mole','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_9ae04a0f5a4a.jpg" alt="A arte da guerra - edição de luxo - Tzu, Sun - Geração Editorial - Capa Mole" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">A arte da guerra - edição de luxo - Tzu, Sun - Geração Editorial - Capa Mole</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('A arte da guerra - edição de luxo - Tzu, Sun - Geração Editorial - Capa Mole','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_fe9a990cbb86.jpg','Livro Gastaria Tudo Em Pizza - Pipoca E Nanquim (Usado)','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_fe9a990cbb86.jpg" alt="Livro Gastaria Tudo Em Pizza - Pipoca E Nanquim (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro Gastaria Tudo Em Pizza - Pipoca E Nanquim (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro Gastaria Tudo Em Pizza - Pipoca E Nanquim (Usado)','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_80c606b28f98.jpg','O Diário Do Chaves Livro Oficial De Roberto Gómez Bolaños','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_80c606b28f98.jpg" alt="O Diário Do Chaves Livro Oficial De Roberto Gómez Bolaños" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">O Diário Do Chaves Livro Oficial De Roberto Gómez Bolaños</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('O Diário Do Chaves Livro Oficial De Roberto Gómez Bolaños','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_743769dc67ed.jpg','Pra Vida Toda Valer A Pena Viver','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_743769dc67ed.jpg" alt="Pra Vida Toda Valer A Pena Viver" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Pra Vida Toda Valer A Pena Viver</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Pra Vida Toda Valer A Pena Viver','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_69523a80c079.jpg','Histórias lindas de morrer - Arantes, Ana Claudia Quintana -','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_69523a80c079.jpg" alt="Histórias lindas de morrer - Arantes, Ana Claudia Quintana -" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Histórias lindas de morrer - Arantes, Ana Claudia Quintana -</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Histórias lindas de morrer - Arantes, Ana Claudia Quintana -','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_f38f2f8c0372.jpg','A morte é um dia que vale a pena viver Ana Claudia Quintana','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_f38f2f8c0372.jpg" alt="A morte é um dia que vale a pena viver Ana Claudia Quintana" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">A morte é um dia que vale a pena viver Ana Claudia Quintana</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('A morte é um dia que vale a pena viver Ana Claudia Quintana','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_accd1346c49c.jpg','Boa Noite Punpun - Vol. 2 - Asano, Inio - Editora JBC - Capa Mole','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_accd1346c49c.jpg" alt="Boa Noite Punpun - Vol. 2 - Asano, Inio - Editora JBC - Capa Mole" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Boa Noite Punpun - Vol. 2 - Asano, Inio - Editora JBC - Capa Mole</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Boa Noite Punpun - Vol. 2 - Asano, Inio - Editora JBC - Capa Mole','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_9b83d932ece4.jpg','Wesley: A Incrível História De Amizade Entre Uma Garota E Sua Coruja De Stacey','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_9b83d932ece4.jpg" alt="Wesley: A Incrível História De Amizade Entre Uma Garota E Sua Coruja De Stacey" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Wesley: A Incrível História De Amizade Entre Uma Garota E Sua Coruja De Stacey</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 15</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Wesley: A Incrível História De Amizade Entre Uma Garota E Sua Coruja De Stacey','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_ee7e28c16b21.jpg','Atitude mental positiva - Hill, Napoleon - CITADEL EDITORIAL S/A - Capa Mole','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_ee7e28c16b21.jpg" alt="Atitude mental positiva - Hill, Napoleon - CITADEL EDITORIAL S/A - Capa Mole" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Atitude mental positiva - Hill, Napoleon - CITADEL EDITORIAL S/A - Capa Mole</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 15</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Atitude mental positiva - Hill, Napoleon - CITADEL EDITORIAL S/A - Capa Mole','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_a941a574b178.jpg','O Soldador Subaquático (Usado)','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_a941a574b178.jpg" alt="O Soldador Subaquático (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">O Soldador Subaquático (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('O Soldador Subaquático (Usado)','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_ccc0ca5654fe.jpg','Livro 20 Jogos Eternos Do Flamengo (Usado) Usado Livro 20 Jogos Eternos Do Flamengo (Usado)','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_ccc0ca5654fe.jpg" alt="Livro 20 Jogos Eternos Do Flamengo (Usado) Usado Livro 20 Jogos Eternos Do Flamengo (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro 20 Jogos Eternos Do Flamengo (Usado) Usado Livro 20 Jogos Eternos Do Flamengo (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro 20 Jogos Eternos Do Flamengo (Usado) Usado Livro 20 Jogos Eternos Do Flamengo (Usado)','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_055e58836884.jpg','Sob O Solo De Bianca Pinheiro (Usado)','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_055e58836884.jpg" alt="Sob O Solo De Bianca Pinheiro (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Sob O Solo De Bianca Pinheiro (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Sob O Solo De Bianca Pinheiro (Usado)','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_db22f108d10a.jpg','Livro Rose Na Tempestade - Jon Katz (Usado)','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_db22f108d10a.jpg" alt="Livro Rose Na Tempestade - Jon Katz (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro Rose Na Tempestade - Jon Katz (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro Rose Na Tempestade - Jon Katz (Usado)','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_34dbb39c8b6e.jpg','Livro Crer ou não crer, de Karnal, Leandro.','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_34dbb39c8b6e.jpg" alt="Livro Crer ou não crer, de Karnal, Leandro." loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro Crer ou não crer, de Karnal, Leandro.</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro Crer ou não crer, de Karnal, Leandro.','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_72ccc0bf9cc4.jpg','O discípulo da madrugada - Melo, Fabio De - Planeta - Capa Mole','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_72ccc0bf9cc4.jpg" alt="O discípulo da madrugada - Melo, Fabio De - Planeta - Capa Mole" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">O discípulo da madrugada - Melo, Fabio De - Planeta - Capa Mole</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('O discípulo da madrugada - Melo, Fabio De - Planeta - Capa Mole','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_fa9bddc29f65.jpg','Quem me roubou de mim? - Melo, Fabio De Melo - Planeta - Capa Mole','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_fa9bddc29f65.jpg" alt="Quem me roubou de mim? - Melo, Fabio De Melo - Planeta - Capa Mole" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Quem me roubou de mim? - Melo, Fabio De Melo - Planeta - Capa Mole</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Quem me roubou de mim? - Melo, Fabio De Melo - Planeta - Capa Mole','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_e4a01dd6a936.jpg','Livro Humano Demais A Biografia Do Padre Fábio De Melo De Rodrigo Alvarez Pela Globo','R$ 10','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_e4a01dd6a936.jpg" alt="Livro Humano Demais A Biografia Do Padre Fábio De Melo De Rodrigo Alvarez Pela Globo" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro Humano Demais A Biografia Do Padre Fábio De Melo De Rodrigo Alvarez Pela Globo</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 10</strong>
+                <span class="de">R$ 15</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro Humano Demais A Biografia Do Padre Fábio De Melo De Rodrigo Alvarez Pela Globo','R$ 10',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_f325f7ec0980.jpg','Livro 12 Regras Para A Vida: Um Antí - Jordan B. Peterson (Usado)','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_f325f7ec0980.jpg" alt="Livro 12 Regras Para A Vida: Um Antí - Jordan B. Peterson (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Livro 12 Regras Para A Vida: Um Antí - Jordan B. Peterson (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 25</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Livro 12 Regras Para A Vida: Um Antí - Jordan B. Peterson (Usado)','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_189e99b0ecf4.jpg','Beasts Of Burden Guardiões Da Vizinhança - Pipo','R$ 50','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_189e99b0ecf4.jpg" alt="Beasts Of Burden Guardiões Da Vizinhança - Pipo" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Beasts Of Burden Guardiões Da Vizinhança - Pipo</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 50</strong>
+                <span class="de">R$ 200</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Beasts Of Burden Guardiões Da Vizinhança - Pipo','R$ 50',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_444c5c4ed040.jpg','Beasts Of Burden: Rituais Animais Pipoca &amp; Nanquim (Usado)','R$ 50','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_444c5c4ed040.jpg" alt="Beasts Of Burden: Rituais Animais Pipoca &amp; Nanquim (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Beasts Of Burden: Rituais Animais Pipoca &amp; Nanquim (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 50</strong>
+                <span class="de">R$ 150</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Beasts Of Burden: Rituais Animais Pipoca &amp; Nanquim (Usado)','R$ 50',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_773f7c7bca6e.jpg','Beasts Of Burden Vol. 1 Ao 2 Ed. Pipoca E Nanquim Hq (Usado)','R$ 100','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_773f7c7bca6e.jpg" alt="Beasts Of Burden Vol. 1 Ao 2 Ed. Pipoca E Nanquim Hq (Usado)" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">Beasts Of Burden Vol. 1 Ao 2 Ed. Pipoca E Nanquim Hq (Usado)</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 100</strong>
+                <span class="de">R$ 300</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('Beasts Of Burden Vol. 1 Ao 2 Ed. Pipoca E Nanquim Hq (Usado)','R$ 100',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+      </div>
+    </section>
+  
+    <section data-section="Músicas e CDs">
+      <div class="sec-head">
+        <h2>Músicas e CDs</h2>
+        <span>8 itens</span>
+      </div>
+      <div class="grid">
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_ba8f33efff9a.jpg','2 CDS DE Reggae - Inner Circle &amp; Reggae Now','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_ba8f33efff9a.jpg" alt="2 CDS DE Reggae - Inner Circle &amp; Reggae Now" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">2 CDS DE Reggae - Inner Circle &amp; Reggae Now</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 40</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('2 CDS DE Reggae - Inner Circle &amp; Reggae Now','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_27c4cd75d156.jpg','CD - TIÃO CARREIRO E PARDINHO','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_27c4cd75d156.jpg" alt="CD - TIÃO CARREIRO E PARDINHO" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">CD - TIÃO CARREIRO E PARDINHO</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('CD - TIÃO CARREIRO E PARDINHO','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_24a0062866c8.jpg','4 CDS - Samba e Pagode.','R$ 40','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_24a0062866c8.jpg" alt="4 CDS - Samba e Pagode." loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">4 CDS - Samba e Pagode.</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 40</strong>
+                <span class="de">R$ 80</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('4 CDS - Samba e Pagode.','R$ 40',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_322eb2d6ddbf.jpg','4 CDS - AXÉ - CARNAVAL','R$ 40','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_322eb2d6ddbf.jpg" alt="4 CDS - AXÉ - CARNAVAL" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">4 CDS - AXÉ - CARNAVAL</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 40</strong>
+                <span class="de">R$ 80</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('4 CDS - AXÉ - CARNAVAL','R$ 40',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_26d6762ec846.jpg','4 CDS ROCK NACIONAL , Titãs – 84 94 (disco roxo) | RPM – Rádio Pirata ao Vivo | Skank','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_26d6762ec846.jpg" alt="4 CDS ROCK NACIONAL , Titãs – 84 94 (disco roxo) | RPM – Rádio Pirata ao Vivo | Skank" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">4 CDS ROCK NACIONAL , Titãs – 84 94 (disco roxo) | RPM – Rádio Pirata ao Vivo | Skank</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 80</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('4 CDS ROCK NACIONAL , Titãs – 84 94 (disco roxo) | RPM – Rádio Pirata ao Vivo | Skank','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_9ad6a9caf3bb.jpg','4 CDS SAMBA , PAGODE &amp; ACHÉ - Daniela Mercury | Samba &amp; Pagode | Samba Suor &amp; Ouriço 94','R$ 40','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_9ad6a9caf3bb.jpg" alt="4 CDS SAMBA , PAGODE &amp; ACHÉ - Daniela Mercury | Samba &amp; Pagode | Samba Suor &amp; Ouriço 94" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">4 CDS SAMBA , PAGODE &amp; ACHÉ - Daniela Mercury | Samba &amp; Pagode | Samba Suor &amp; Ouriço 94</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 40</strong>
+                <span class="de">R$ 80</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('4 CDS SAMBA , PAGODE &amp; ACHÉ - Daniela Mercury | Samba &amp; Pagode | Samba Suor &amp; Ouriço 94','R$ 40',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_d7cc5f87c47a.jpg','3 CDS FORRÓ - Genivaldo Lacerda | Forró Turista | Moacir do Repente','R$ 20','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_d7cc5f87c47a.jpg" alt="3 CDS FORRÓ - Genivaldo Lacerda | Forró Turista | Moacir do Repente" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">3 CDS FORRÓ - Genivaldo Lacerda | Forró Turista | Moacir do Repente</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 20</strong>
+                <span class="de">R$ 50</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('3 CDS FORRÓ - Genivaldo Lacerda | Forró Turista | Moacir do Repente','R$ 20',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="card">
+            <button class="thumb-btn" type="button" onclick="abrirFoto('imgs/foto_3822e35c4aee.jpg','CD CLÁSSICOS ETERNOS','R$ 15','https://www.facebook.com/marketplace/you/selling')">
+              <img src="imgs/foto_3822e35c4aee.jpg" alt="CD CLÁSSICOS ETERNOS" loading="lazy" />
+            </button>
+            <div class="body">
+              <h3 class="titulo">CD CLÁSSICOS ETERNOS</h3>
+              <div class="preco-row">
+                <strong class="preco">R$ 15</strong>
+                <span class="de">R$ 30</span>
+              </div>
+              <div class="acoes">
+                <a class="btn-mp" href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener">Ver no Marketplace</a>
+                <button class="btn-copiar" type="button" onclick="copiarItem('CD CLÁSSICOS ETERNOS','R$ 15',this)">Copiar</button>
+              </div>
+            </div>
+          </article>
+        
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="foot-box">
+      <div>
+        <p class="foot-msg">Boa história sempre encontra um novo capítulo — e o próximo achado pode ser seu!</p>
+        <p class="foot-sub">Vendedor William • Negociação segura e direta pelo Facebook Marketplace</p>
+      </div>
+      <a class="btn-foot" href="https://www.facebook.com/marketplace" target="_blank" rel="noopener">Ir para o Marketplace</a>
+    </div>
+  </footer>
+  <div id="modal" class="modal" onclick="if(event.target===this)fechar()">
+    <div class="modal-box">
+      <div class="modal-top"><strong id="mTit"></strong><button class="fechar" onclick="fechar()">&times;</button></div>
+      <img id="mImg" src="" alt="" />
+      <div class="modal-foot">
+        <div class="modal-preco" id="mVal"></div>
+        <a id="mLink" class="btn-mp" href="#" target="_blank" rel="noopener">Ver no Marketplace</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function filtrar(btn){
+      document.querySelectorAll('.chip').forEach(b=>b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+      const cat=btn.dataset.cat;
+      document.querySelectorAll('main section').forEach(s=>{
+        s.style.display=(cat==='Todos'||s.dataset.section===cat)?'':'none';
+      });
+    }
+    function abrirFoto(src,tit,val,link){
+      mImg.src=src;mTit.textContent=tit;mVal.textContent=val;mLink.href=link;
+      modal.classList.add('aberto');
+    }
+    function fechar(){modal.classList.remove('aberto');mImg.src='';}
+    function copiarItem(tit,val,btn){
+      navigator.clipboard?.writeText(tit + ' - ' + val);
+      const old=btn.textContent;btn.textContent='Copiado';setTimeout(()=>btn.textContent=old,1200);
+    }
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar();});
+  </script>
+</body>
+</html>
